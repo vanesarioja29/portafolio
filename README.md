@@ -8,12 +8,16 @@ Portafolio web del curso **C1342 – Desarrollo Profesional II (2026-2)**, hecho
 portafolio/
 ├── index.html          # Las 5 secciones pedidas
 ├── styles.css          # Diseño y responsive
-├── script.js           # Menú, animaciones y CONFIG (tus enlaces)
+├── script.js           # Menú, filtros de proyectos y CONFIG (tus enlaces)
 ├── README.md
 └── assets/
     ├── CV_Vanesa_Rioja.pdf
     ├── favicon.svg
-    └── img/ (retrato, muelle, atardecer, vista previa del CV)
+    ├── certificados/   # PDFs originales de certificados y constancias
+    └── img/
+        ├── certs/      # miniaturas de los certificados
+        ├── proyectos/  # capturas y fotos de cada proyecto
+        └── vida/       # fotos personales
 ```
 
 ## Publicar en GitHub Pages (opción A: desde la web, sin comandos)
@@ -45,7 +49,7 @@ Luego haz los pasos 4 a 6 de la opción A.
 
 Abre `script.js` y completa el objeto `CONFIG` al inicio:
 
-- `links`: ya están cargados tu perfil de GitHub y tus repositorios públicos. Faltan los de Portal PLM, procesamiento en paralelo y dashboards BI (vacíos a propósito: mientras estén vacíos esos botones **no se muestran**, así no hay enlaces rotos). Si PinSearch (repo del equipo) no abre sin iniciar sesión, déjalo vacío o pide a tu compañero que lo haga público.
+- `links`: ya están cargados tu perfil de GitHub y los repositorios de todos los proyectos, salvo los dashboards de BI (vacío a propósito: mientras un enlace esté vacío, su botón **no se muestra**, así no hay enlaces rotos). Los repos de PinSearch, Safefry, GlaciAgua y Portal PLM son de Victor Rivera; confirma que abran sin iniciar sesión.
 - `testimonios`: opcional; añade frases de compañeros o mentores con su nombre. Si queda `[]`, la sección no aparece.
 
 Para editar en GitHub sin descargar nada: abre el archivo en el repo y pulsa el ícono del lápiz.
@@ -61,4 +65,6 @@ Para editar en GitHub sin descargar nada: abre el archivo en el repo y pulsa el 
 ## Notas
 
 - El CV PDF incluye tu teléfono. Si no quieres que sea público, reemplaza `assets/CV_Vanesa_Rioja.pdf` por una versión sin el número (mantén el mismo nombre de archivo).
-- Para cambiar las fotos, reemplaza los archivos de `assets/img/` conservando los nombres.
+- Los certificados de Cibertec incluyen tu foto y los de CertiProf un código de verificación; al estar en un repositorio público, cualquiera con el link puede abrirlos. Si prefieres no exponerlos, borra los PDF de `assets/certificados/` y quita los enlaces "Ver certificado" en `index.html`.
+- Para cambiar una foto, reemplaza el archivo conservando el nombre.
+- Los filtros de proyectos usan el atributo `data-areas` de cada tarjeta (`datos`, `cloud`, `web`, `innovacion`).

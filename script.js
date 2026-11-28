@@ -12,8 +12,10 @@ const CONFIG = {
     "github-mockmate":  "https://github.com/vanesarioja29/mockmate",
     "github-skills":    "https://github.com/vanesarioja29/skills-introduction-to-github",
     "github-pinsearch": "https://github.com/VictorRiveraT/T-picos-de-Machine", // repo del equipo (verifica que abra sin iniciar sesión)
-    "github-plm":       "",  // repo del Portal PLM, si es público
-    "github-paralelo":  "",  // repo de procesamiento de imágenes en paralelo
+    "github-plm":       "https://github.com/VictorRiveraT/Hiraoka-Services-Portal-PLM",
+    "github-paralelo":  "https://github.com/die-go12/parallel-image-processing",
+    "github-safefry":   "https://github.com/VictorRiveraT/Proyectos-de-Ingenier-a-1",
+    "github-glaciagua": "https://github.com/VictorRiveraT/GlaciAgua",
     "github-bi":        ""   // repo o carpeta de los dashboards (si existe)
   },
   // Testimonios opcionales. Déjalo vacío [] para ocultar la sección.
@@ -95,3 +97,32 @@ if ("IntersectionObserver" in window) {
   );
   sections.forEach((s) => so.observe(s));
 }
+
+/* ---------- Filtro de proyectos por área ---------- */
+const filterBtns = [...document.querySelectorAll(".filter")];
+const cards = [...document.querySelectorAll("#lista-proyectos .project")];
+const emptyMsg = document.getElementById("sin-proyectos");
+
+function applyFilter(area) {
+  let visibles = 0;
+  cards.forEach((card) => {
+    const show = area === "all" || card.dataset.areas.split(" ").includes(area);
+    card.hidden = !show;
+    if (show) {
+      visibles++;
+      card.classList.add("in");
+    }
+  });
+  filterBtns.forEach((b) => {
+    const on = b.dataset.filter === area;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  emptyMsg.hidden = visibles > 0;
+}
+filterBtns.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+
+// Enlaces del bloque "Mi enfoque profesional" que abren la sección filtrada
+document.querySelectorAll("[data-filter-link]").forEach((a) =>
+  a.addEventListener("click", () => applyFilter(a.dataset.filterLink))
+);
